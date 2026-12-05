@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Centavo a Centavo — V12 PWA</title>
+<title>Centavo a Centavo — V15 PWA</title>
 <meta name="theme-color" content="#0b0f18">
 <meta name="description" content="Centavo a Centavo — controle simples de receitas, despesas, contas e caixinhas.">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,27 +15,27 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
 :root{
-  --bg:#0b0f18;--panel:#121827;--panel2:#182133;--line:#28354d;
+  --bg:#0b0f18;--panel:rgba(20,29,46,.88);--panel2:rgba(29,41,62,.82);--line:rgba(112,137,176,.27);
   --text:#f3f6ff;--muted:#9ba8bf;--green:#62d6a6;--red:#ff758b;
   --blue:#64a8ff;--yellow:#f2c45e;--purple:#b993ff;
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#090c12,#111827);color:var(--text);font-family:Arial,system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(48,75,112,.22),transparent 42%),linear-gradient(145deg,#080c14,#101827 58%,#0a101b);color:var(--text);font-family:Arial,system-ui,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{max-width:1150px;margin:auto;padding:14px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
 header h1{margin:0;font-size:clamp(24px,5vw,38px)}
 header p{margin:6px 0 0;color:var(--muted);max-width:760px}
 .badge{border:1px solid var(--line);background:var(--panel);padding:8px 11px;border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.card{background:rgba(20,29,46,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .section-title h2{margin:0;font-size:18px}.section-title small{color:var(--muted)}
 .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.metric{background:linear-gradient(145deg,#121b2b,#151e30);border:1px solid var(--line);border-radius:16px;padding:14px}
+.metric{background:linear-gradient(145deg,rgba(27,41,64,.88),rgba(19,29,46,.82));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px}
 .metric small{color:var(--muted)}.metric strong{display:block;font-size:clamp(21px,4vw,29px);margin-top:6px}
 .green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}
 .quick-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.quick-btn,.btn,.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px}
+.quick-btn,.btn,.smallbtn{border:1px solid var(--line);background:rgba(34,48,72,.72);color:var(--text);border-radius:11px}
 .quick-btn{padding:14px 10px;font-weight:700}
 .quick-btn.expense{border-color:#6c3340}.quick-btn.income{border-color:#2c6a55}
 .quick-btn.transfer{border-color:#31587d}.quick-btn.goal{border-color:#66508d}.quick-btn.account{border-color:#7b6331}
@@ -45,11 +45,11 @@ header p{margin:6px 0 0;color:var(--muted);max-width:760px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
 label{font-size:12px;color:var(--muted)}
-input,select,textarea{width:100%;background:#0c1320;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:11px;outline:none}
+input,select,textarea{width:100%;background:rgba(9,16,28,.78);border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:11px;outline:none}
 textarea{min-height:70px;resize:vertical}
 .form-actions{display:flex;gap:8px;margin-top:12px}
 .accounts-grid,.boxes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.account-card,.box-card,.entry{background:#0f1624;border:1px solid var(--line);border-radius:14px;padding:12px}
+.account-card,.box-card,.entry{background:rgba(13,22,36,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid var(--line);border-radius:14px;padding:12px}
 .account-head,.box-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .account-name,.box-name{font-weight:800}
 .account-type,.box-target,.entry-route,.entry-date,.subnote{font-size:12px;color:var(--muted)}
@@ -58,7 +58,7 @@ textarea{min-height:70px;resize:vertical}
 .smallbtn{padding:7px 9px;font-size:12px}
 .box-icon{font-size:32px;line-height:1}
 .box-title{display:flex;gap:10px;align-items:flex-start}
-.box-location{margin-top:9px;padding:9px 10px;background:#141e30;border:1px solid var(--line);border-radius:10px;font-size:12px}
+.box-location{margin-top:9px;padding:9px 10px;background:rgba(28,41,63,.72);border:1px solid var(--line);border-radius:10px;font-size:12px}
 .box-location b{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
 .progress{height:10px;background:#0a101a;border-radius:999px;overflow:hidden;border:1px solid #263247;margin:10px 0 8px}
 .progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue))}
@@ -70,15 +70,24 @@ textarea{min-height:70px;resize:vertical}
 .entry-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{border:1px solid var(--line);padding:4px 7px;border-radius:999px;color:var(--muted);font-size:11px}
 .details{display:none;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.details.show{display:grid}.detail{background:#141e30;padding:8px;border-radius:9px}
+.details.show{display:grid}.detail{background:rgba(28,41,63,.72);padding:8px;border-radius:9px}
 .detail b{display:block;color:var(--muted);font-size:11px}
 .empty{text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:12px}
-.info-box{background:#10192a;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--muted);font-size:13px;line-height:1.5}
+.info-box{background:rgba(18,29,46,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--muted);font-size:13px;line-height:1.5}
 .mode-note{grid-column:1/-1;padding:10px;border:1px solid var(--line);border-radius:10px;background:#10192a;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 @media(max-width:900px){.quick-actions{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:800px){.summary{grid-template-columns:1fr 1fr}.accounts-grid,.boxes-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.entry-top{grid-template-columns:90px minmax(0,1fr) auto}}
 @media(max-width:560px){header{flex-direction:column}.quick-actions{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.entry-top,.tools{grid-template-columns:1fr}.details.show{grid-template-columns:1fr}}
+
+.statement-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:4px 0 14px;padding:12px;border:1px solid rgba(112,137,176,.20);border-radius:14px;background:rgba(8,15,26,.34)}
+.statement-filters .field{min-width:0}
+.statement-filters label{font-size:11px;letter-spacing:.02em}
+.footer-tools{padding-top:12px;border-top:1px solid rgba(112,137,176,.18)}
+.footer-tools .btn{background:rgba(34,48,72,.68)}
+@media(max-width:800px){.statement-filters{grid-template-columns:1fr 1fr}.statement-filters .search-field{grid-column:1/-1}}
+@media(max-width:560px){.statement-filters{grid-template-columns:1fr 1fr;gap:8px;padding:10px}.statement-filters .search-field{grid-column:1/-1}.statement-filters input,.statement-filters select{min-height:44px}}
+
 </style>
 </head>
 <body>
@@ -88,14 +97,14 @@ textarea{min-height:70px;resize:vertical}
 <h1>💰 Centavo a Centavo</h1>
 <p>Entenda de onde o dinheiro veio, onde ele está, para onde foi e quanto está protegido para seus planos.</p>
 </div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><div class="badge">Central Financeira • V12 PWA</div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><div class="badge">Central Financeira • V15 PWA</div></div>
 </header>
 
 <section class="summary">
-<div class="metric"><small>Saldo atual</small><strong class="blue" id="metricBalance">R$ 0,00</strong></div>
-<div class="metric"><small>Receitas do mês</small><strong class="green" id="metricIncome">R$ 0,00</strong></div>
-<div class="metric"><small>Despesas do mês</small><strong class="red" id="metricExpense">R$ 0,00</strong></div>
-<div class="metric"><small>Disponível para gastar</small><strong class="yellow" id="metricAvailable">R$ 0,00</strong><div class="subnote" id="metricProtected">R$ 0,00 protegidos em caixinhas</div></div>
+<div class="metric"><small>Saldo atual</small><strong class="blue" id="metricBalance">R$ 0,00</strong><div class="subnote">Disponível para gastar</div></div>
+<div class="metric"><small>Receitas do mês</small><strong class="green" id="metricIncome">R$ 0,00</strong><div class="subnote">Total recebido neste mês</div></div>
+<div class="metric"><small>Despesas do mês</small><strong class="red" id="metricExpense">R$ 0,00</strong><div class="subnote">Total efetivamente pago neste mês</div></div>
+<div class="metric"><small>Dinheiro protegido</small><strong class="yellow" id="metricProtectedValue">R$ 0,00</strong><div class="subnote" id="metricProtected">Guardado nas caixinhas</div></div>
 </section>
 
 <section class="card">
@@ -256,15 +265,22 @@ textarea{min-height:70px;resize:vertical}
 <div class="section-title"><h2>📦 Caixinhas de Economia</h2><small id="reservedLabel">R$ 0,00 protegidos</small></div>
 <div id="boxesGrid" class="boxes-grid"></div>
 <div id="boxesEmpty" class="empty">Nenhuma caixinha criada ainda.</div>
+<div class="subnote" style="margin-top:10px">Guardar ou retirar valores nas caixinhas é registrado como movimentação interna. Essas movimentações não são receitas nem despesas.</div>
+</section>
+
+<section class="card">
+<div class="section-title"><h2>🔄 Movimentações das Caixinhas</h2><small id="boxMovementCount">0 registros</small></div>
+<div id="boxMovementHistory" class="statement"></div>
+<div id="boxMovementEmpty" class="empty">Nenhuma movimentação de caixinha registrada.</div>
 </section>
 
 <section class="card">
 <div class="section-title"><h2>🧾 Extrato / Salvamentos</h2><small id="statementCount">0 registros</small></div>
-<div class="tools">
-<input id="search" placeholder="Pesquisar origem, destino, título...">
-<select id="filterType"><option value="">Todos</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="transfer">Transferências</option></select>
-<select id="filterCategory"><option value="">Categorias</option></select>
-<input id="filterDate" type="date">
+<div class="statement-filters">
+<div class="field search-field"><label for="search">Pesquisar movimentações</label><input id="search" placeholder="Origem, destino ou título..."></div>
+<div class="field"><label for="filterType">Tipo de movimentação</label><select id="filterType"><option value="">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="transfer">Transferências</option></select></div>
+<div class="field"><label for="filterCategory">Categoria</label><select id="filterCategory"><option value="">Todas as categorias</option></select></div>
+<div class="field"><label for="filterDate">Data</label><input id="filterDate" type="date"></div>
 </div>
 <div id="statement" class="statement"></div>
 <div id="statementEmpty" class="empty">Nenhum lançamento salvo.</div>
@@ -278,15 +294,16 @@ textarea{min-height:70px;resize:vertical}
 </section>
 
 <section class="info-box"><strong style="color:var(--text)">Como esta versão funciona:</strong><br>
-Receitas registram <b>de onde veio e por qual motivo</b>, sem exigir uma conta de destino. Despesas podem indicar de qual conta saíram. Transferências movem valores entre contas cadastradas. Caixinhas são representações manuais do dinheiro que você guardou em algum lugar, sem conexão com instituições bancárias.
+Receitas registram <b>de onde veio e por qual motivo</b>, sem exigir uma conta de destino. Despesas mostram o que foi pago. O patrimônio total é calculado pelas receitas menos as despesas registradas. <b>O dinheiro guardado nas caixinhas é separado do saldo disponível, sem ser somado novamente ao patrimônio.</b> Guardar ou retirar valores nas caixinhas gera um histórico próprio de movimentações internas. O aplicativo não acessa bancos nem movimenta dinheiro real.
 </section>
 </div>
 
 <script>
-const KEY_TX='centavo_v3_transactions',KEY_GOALS='centavo_v3_goals',KEY_ACCOUNTS='centavo_v5_accounts';
+const KEY_TX='centavo_v3_transactions',KEY_GOALS='centavo_v3_goals',KEY_ACCOUNTS='centavo_v5_accounts',KEY_BOX_MOVEMENTS='centavo_v13_box_movements';
 let transactions=JSON.parse(localStorage.getItem(KEY_TX)||'[]');
 let boxes=JSON.parse(localStorage.getItem(KEY_GOALS)||'[]');
 let accounts=JSON.parse(localStorage.getItem(KEY_ACCOUNTS)||'[]');
+let boxMovements=JSON.parse(localStorage.getItem(KEY_BOX_MOVEMENTS)||'[]');
 
 let txMode='expense',editingTx=null,editingBox=null,editingAccount=null;
 
@@ -311,6 +328,7 @@ function persist(){
  localStorage.setItem(KEY_TX,JSON.stringify(transactions));
  localStorage.setItem(KEY_GOALS,JSON.stringify(boxes));
  localStorage.setItem(KEY_ACCOUNTS,JSON.stringify(accounts));
+ localStorage.setItem(KEY_BOX_MOVEMENTS,JSON.stringify(boxMovements));
 }
 function closeForms(){['transactionForm','boxForm','accountForm'].forEach(id=>$(id).classList.remove('show'))}
 function accountName(id){return accounts.find(a=>a.id===id)?.name||''}
@@ -530,6 +548,14 @@ $('saveBoxBtn').onclick=()=>{
  if(saved<0)return alert('Valor guardado inválido.');
 
  const old=editingBox?boxes.find(x=>x.id===editingBox):null;
+ const incomeBefore=transactions.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
+ const expenseBefore=transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
+ const balanceBefore=incomeBefore-expenseBefore;
+ const reservedOther=boxes.reduce((s,x)=>s+(x.id===editingBox?0:Number(x.saved||0)),0);
+ if(reservedOther+saved>balanceBefore){
+   const maxForBox=Math.max(0,balanceBefore-reservedOther);
+   return alert(`Esse valor ultrapassa o dinheiro disponível. Você pode reservar até ${money(maxForBox)} nesta caixinha.`);
+ }
  const b={
    id:editingBox||uid(),
    icon:$('boxIcon').value||'📦',
@@ -557,14 +583,33 @@ function editBox(id){
  $('boxForm').scrollIntoView({behavior:'smooth'});
 }
 function addToBox(id){
- const b=boxes.find(x=>x.id===id),raw=prompt('Quanto deseja guardar nesta caixinha?');
- if(raw===null)return;const v=parseMoney(raw);if(!v||v<=0)return alert('Valor inválido.');
- b.saved=Number(b.saved||0)+v;persist();render();
+ const b=boxes.find(x=>x.id===id);
+ if(!b)return;
+ const raw=prompt('Quanto deseja guardar nesta caixinha?');
+ if(raw===null)return;
+ const v=parseMoney(raw);
+ if(!Number.isFinite(v)||v<=0)return alert('Valor inválido.');
+ const incomeNow=transactions.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
+ const expenseNow=transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
+ const reservedNow=boxes.reduce((s,x)=>s+Number(x.saved||0),0);
+ const availableNow=incomeNow-expenseNow-reservedNow;
+ if(v>availableNow)return alert(`Saldo disponível insuficiente. Você tem ${money(Math.max(0,availableNow))} livres para guardar.`);
+ b.saved=Number(b.saved||0)+v;
+ boxMovements.unshift({id:uid(),type:'deposit',boxId:b.id,boxName:b.name,amount:v,date:new Date().toISOString().slice(0,10),createdAt:new Date().toISOString()});
+ persist();render();
 }
 function subtractFromBox(id){
- const b=boxes.find(x=>x.id===id),raw=prompt('Quanto deseja retirar desta caixinha?');
- if(raw===null)return;const v=parseMoney(raw);if(!v||v<=0)return alert('Valor inválido.');
- b.saved=Math.max(0,Number(b.saved||0)-v);persist();render();
+ const b=boxes.find(x=>x.id===id);
+ if(!b)return;
+ const raw=prompt('Quanto deseja retirar desta caixinha?');
+ if(raw===null)return;
+ const v=parseMoney(raw);
+ if(!Number.isFinite(v)||v<=0)return alert('Valor inválido.');
+ const saved=Number(b.saved||0);
+ if(v>saved)return alert(`Valor maior que o guardado (${money(saved)}).`);
+ b.saved=saved-v;
+ boxMovements.unshift({id:uid(),type:'withdrawal',boxId:b.id,boxName:b.name,amount:v,date:new Date().toISOString().slice(0,10),createdAt:new Date().toISOString()});
+ persist();render();
 }
 function deleteBox(id){if(confirm('Excluir esta caixinha?')){boxes=boxes.filter(x=>x.id!==id);persist();render()}}
 window.editBox=editBox;window.addToBox=addToBox;window.subtractFromBox=subtractFromBox;window.deleteBox=deleteBox;
@@ -592,13 +637,17 @@ function render(){
  const totalExpense=transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
  const balance=totalIncome-totalExpense;
  const reserved=boxes.reduce((s,b)=>s+Number(b.saved||0),0);
- const available=balance-reserved;
 
- $('metricBalance').textContent=money(balance);
+ // O dinheiro guardado já faz parte do saldo total. Ele é separado
+ // do disponível, mas nunca somado novamente ao patrimônio.
+ const available=balance-reserved;
+ const totalFinancial=balance;
+
+ $('metricBalance').textContent=money(available);
  $('metricIncome').textContent=money(incomeMonth);
  $('metricExpense').textContent=money(expenseMonth);
- $('metricAvailable').textContent=money(available);
- $('metricProtected').textContent=`${money(reserved)} protegidos em caixinhas`;
+ $('metricProtectedValue').textContent=money(reserved);
+ $('metricProtected').textContent=`Patrimônio total: ${money(totalFinancial)}`;
 
  const tracked=accounts.reduce((s,a)=>s+calcAccountBalance(a.id),0);
  $('accountsTotal').textContent=`${money(tracked)} rastreados`;
@@ -625,6 +674,25 @@ function render(){
    ${b.locationRef?`<div class="box-location"><b>Onde está guardado</b>${esc(b.locationRef)}</div>`:''}
    ${b.notes?`<div class="subnote" style="margin-top:8px">${esc(b.notes)}</div>`:''}
    <div class="box-actions"><button class="smallbtn" onclick="addToBox('${b.id}')">+ Guardar</button><button class="smallbtn" onclick="subtractFromBox('${b.id}')">− Retirar</button><button class="smallbtn" onclick="editBox('${b.id}')">Editar</button><button class="smallbtn" onclick="deleteBox('${b.id}')">Excluir</button></div>
+   </article>`;
+ }).join('');
+
+ const movementList=boxMovements;
+ $('boxMovementCount').textContent=`${movementList.length} registros`;
+ $('boxMovementEmpty').style.display=movementList.length?'none':'block';
+ $('boxMovementHistory').innerHTML=movementList.map(m=>{
+   const isDeposit=m.type==='deposit';
+   const boxName=m.boxName || boxes.find(b=>b.id===m.boxId)?.name || 'Caixinha';
+   const sign=isDeposit?'+':'−';
+   const cls=isDeposit?'green':'yellow';
+   return `<article class="entry">
+     <div class="entry-top">
+       <div class="entry-date">${esc((m.date||'').split('-').reverse().join('/'))}</div>
+       <div><div class="entry-title">${isDeposit?'Valor guardado':'Valor retirado'} — ${esc(boxName)}</div>
+       <div class="entry-route">Movimentação interna de reserva; não altera receitas ou despesas</div>
+       <div class="entry-tags"><span class="tag">Caixinha</span><span class="tag">${isDeposit?'Depósito':'Retirada'}</span></div></div>
+       <div class="entry-amount ${cls}">${sign} ${money(m.amount)}</div>
+     </div>
    </article>`;
  }).join('');
 
@@ -687,12 +755,12 @@ function download(name,text,type='text/plain'){
  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-$('exportJson').onclick=()=>download('centavo-a-centavo-v12-backup.json',JSON.stringify({version:8,transactions,boxes,accounts},null,2),'application/json');
+$('exportJson').onclick=()=>download('centavo-a-centavo-v14-backup.json',JSON.stringify({version:10,transactions,boxes,accounts,boxMovements},null,2),'application/json');
 $('exportCsv').onclick=()=>{
  const cols=['date','type','description','source','destination','sourceAccountId','destinationAccountId','sourceBank','destinationBank','sourceAccountType','destinationAccountType','destinationOwnership','externalRecipient','scheduleEnabled','scheduleDate','scheduleRepeat','category','payment','amount','notes'];
  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
  const csv=[cols.join(';'),...transactions.map(x=>cols.map(c=>q(x[c])).join(';'))].join('\n');
- download('centavo-a-centavo-v12-extrato.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+ download('centavo-a-centavo-v14-extrato.csv','\ufeff'+csv,'text/csv;charset=utf-8');
 };
 $('importBtn').onclick=()=>$('fileInput').click();
 $('fileInput').onchange=async e=>{
@@ -704,6 +772,7 @@ $('fileInput').onchange=async e=>{
      transactions=pack.transactions;
      boxes=Array.isArray(pack.boxes)?pack.boxes:(Array.isArray(pack.goals)?pack.goals:[]);
      accounts=Array.isArray(pack.accounts)?pack.accounts:[];
+     boxMovements=Array.isArray(pack.boxMovements)?pack.boxMovements:[];
      migrateBoxes();persist();closeForms();render();
    }
  }catch{alert('Backup inválido ou incompatível.')}
@@ -711,7 +780,7 @@ $('fileInput').onchange=async e=>{
 };
 $('clearAll').onclick=()=>{
  if(confirm('Apagar lançamentos, caixinhas e contas?')){
-   transactions=[];boxes=[];accounts=[];persist();closeForms();render();
+   transactions=[];boxes=[];accounts=[];boxMovements=[];persist();closeForms();render();
  }
 };
 
