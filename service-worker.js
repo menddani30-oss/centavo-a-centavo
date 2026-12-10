@@ -1,4 +1,4 @@
-const CACHE_NAME = 'centavo-a-centavo-v15-pwa-2';
+const CACHE_NAME = 'centavo-a-centavo-v15-pwa-3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -30,4 +30,9 @@ self.addEventListener('fetch', event => {
       })
       .catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
   );
+});
+
+// Permite que a página solicite a ativação imediata de uma versão nova.
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

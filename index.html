@@ -39,7 +39,7 @@ header p{margin:6px 0 0;color:var(--muted);max-width:760px}
 .quick-btn{padding:14px 10px;font-weight:700}
 .quick-btn.expense{border-color:#6c3340}.quick-btn.income{border-color:#2c6a55}
 .quick-btn.transfer{border-color:#31587d}.quick-btn.goal{border-color:#66508d}.quick-btn.account{border-color:#7b6331}
-.btn{padding:10px 12px}.install-btn{display:none}.install-btn.show{display:inline-block}.btn.primary{background:var(--green);color:#062118;border:none;font-weight:800}
+.btn{padding:10px 12px}.install-btn{display:none}.install-btn.show{display:inline-block}.update-btn{border-color:rgba(98,214,166,.55);color:var(--green);font-weight:800}.update-btn:disabled{opacity:.65;cursor:wait}.btn.primary{background:var(--green);color:#062118;border:none;font-weight:800}
 .btn.danger{background:#34171f;color:#ffd5dc;border-color:#6c3340}
 .form-card{display:none}.form-card.show{display:block}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -97,7 +97,7 @@ textarea{min-height:70px;resize:vertical}
 <h1>💰 Centavo a Centavo</h1>
 <p>Entenda de onde o dinheiro veio, onde ele está, para onde foi e quanto está protegido para seus planos.</p>
 </div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><div class="badge">Central Financeira • V15 PWA</div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><button class="btn update-btn" id="updateAppBtn" type="button">↻ Atualizar</button><div class="badge">Central Financeira • V15 PWA</div></div>
 </header>
 
 <section class="summary">
@@ -804,11 +804,83 @@ window.addEventListener('appinstalled',()=>{
   installBtn?.classList.remove('show');
 });
 
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Service Worker não registrado:',err));
+// Registro e atualização manual do PWA
+let appServiceWorkerRegistration = null;
+let updateInProgress = false;
+const updateAppBtn = $('updateAppBtn');
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (updateInProgress) {
+      updateInProgress = false;
+      window.location.reload();
+    }
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      appServiceWorkerRegistration = await navigator.serviceWorker.register('./service-worker.js');
+    } catch (err) {
+      console.warn('Service Worker não registrado:', err);
+    }
   });
 }
+
+updateAppBtn?.addEventListener('click', async () => {
+  if (!('serviceWorker' in navigator)) {
+    alert('A atualização automática não está disponível neste navegador. Recarregue a página manualmente.');
+    return;
+  }
+
+  const originalLabel = '↻ Atualizar';
+  updateAppBtn.disabled = true;
+  updateAppBtn.textContent = 'Verificando...';
+
+  try {
+    const registration = appServiceWorkerRegistration || await navigator.serviceWorker.getRegistration('./');
+    if (!registration) {
+      appServiceWorkerRegistration = await navigator.serviceWorker.register('./service-worker.js');
+    } else {
+      appServiceWorkerRegistration = registration;
+    }
+
+    const currentController = navigator.serviceWorker.controller;
+    updateInProgress = true;
+    await appServiceWorkerRegistration.update();
+
+    if (appServiceWorkerRegistration.waiting) {
+      appServiceWorkerRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    }
+
+    const installingWorker = appServiceWorkerRegistration.installing;
+    if (installingWorker) {
+      await new Promise(resolve => {
+        if (installingWorker.state === 'installed' || installingWorker.state === 'activated') return resolve();
+        installingWorker.addEventListener('statechange', () => {
+          if (installingWorker.state === 'installed' || installingWorker.state === 'activated' || installingWorker.state === 'redundant') resolve();
+        });
+      });
+    }
+
+    if (appServiceWorkerRegistration.waiting) {
+      appServiceWorkerRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    }
+
+    if (navigator.serviceWorker.controller !== currentController) {
+      updateAppBtn.textContent = 'Aplicando...';
+      return;
+    }
+
+    updateInProgress = false;
+    updateAppBtn.textContent = 'Já está atualizado';
+    setTimeout(() => { updateAppBtn.textContent = originalLabel; updateAppBtn.disabled = false; }, 2200);
+  } catch (err) {
+    console.error('Falha ao verificar atualização:', err);
+    updateInProgress = false;
+    updateAppBtn.textContent = 'Tentar novamente';
+    setTimeout(() => { updateAppBtn.textContent = originalLabel; updateAppBtn.disabled = false; }, 2200);
+  }
+});
 
 render();
 </script>
