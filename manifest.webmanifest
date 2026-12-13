@@ -1,7 +1,7 @@
 {
   "name": "Centavo a Centavo",
   "short_name": "Centavo",
-  "description": "Centavo a Centavo V15 — interface escura translúcida e extrato financeiro reorganizado.",
+  "description": "Organize gastos do dia a dia e acompanhe objetivos pessoais em caixinhas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -27,5 +27,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "15.0"
+  "version": "16.0"
 }

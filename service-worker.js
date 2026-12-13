@@ -1,4 +1,4 @@
-const CACHE_NAME = 'centavo-a-centavo-v15-pwa-3';
+const CACHE_NAME = 'centavo-a-centavo-v16-pessoal-1';
 const APP_SHELL = [
   './',
   './index.html',

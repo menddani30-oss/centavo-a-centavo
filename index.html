@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Centavo a Centavo — V15 PWA</title>
+<title>Centavo a Centavo — Vida financeira</title>
 <meta name="theme-color" content="#0b0f18">
-<meta name="description" content="Centavo a Centavo — controle simples de receitas, despesas, contas e caixinhas.">
+<meta name="description" content="Organize os gastos do dia a dia, veja para onde o dinheiro vai e acompanhe seus objetivos em caixinhas.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -34,7 +34,7 @@ header p{margin:6px 0 0;color:var(--muted);max-width:760px}
 .metric{background:linear-gradient(145deg,rgba(27,41,64,.88),rgba(19,29,46,.82));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px}
 .metric small{color:var(--muted)}.metric strong{display:block;font-size:clamp(21px,4vw,29px);margin-top:6px}
 .green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}
-.quick-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .quick-btn,.btn,.smallbtn{border:1px solid var(--line);background:rgba(34,48,72,.72);color:var(--text);border-radius:11px}
 .quick-btn{padding:14px 10px;font-weight:700}
 .quick-btn.expense{border-color:#6c3340}.quick-btn.income{border-color:#2c6a55}
@@ -88,6 +88,37 @@ textarea{min-height:70px;resize:vertical}
 @media(max-width:800px){.statement-filters{grid-template-columns:1fr 1fr}.statement-filters .search-field{grid-column:1/-1}}
 @media(max-width:560px){.statement-filters{grid-template-columns:1fr 1fr;gap:8px;padding:10px}.statement-filters .search-field{grid-column:1/-1}.statement-filters input,.statement-filters select{min-height:44px}}
 
+
+/* Experiência orientada à vida pessoal e aos objetivos */
+.spending-card{background:linear-gradient(145deg,rgba(23,36,56,.96),rgba(16,26,42,.94));}
+.spending-heading{align-items:flex-end}.spending-heading h2{margin-bottom:4px}.spending-heading small{color:var(--muted)}
+.period-field{min-width:175px}.period-field select{min-height:42px}
+.spending-overview{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin:4px 0 12px;border:1px solid rgba(98,168,255,.22);border-radius:14px;background:rgba(9,16,28,.42)}
+.spending-overview small{display:block;color:var(--muted);font-size:12px}.spending-overview strong{display:block;font-size:clamp(22px,4vw,30px);margin-top:4px;color:var(--red)}
+.spending-overview>span{padding:7px 10px;border-radius:999px;background:rgba(100,168,255,.12);color:var(--blue);font-size:12px;font-weight:700}
+.category-list{display:flex;flex-direction:column;gap:9px}.category-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px;border:1px solid rgba(112,137,176,.16);border-radius:13px;background:rgba(9,16,28,.33)}
+.category-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);font-size:20px}
+.category-main{min-width:0}.category-name-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.category-name-line b{font-size:14px}.category-name-line small{font-size:11px;color:var(--muted);white-space:nowrap}
+.category-track{height:7px;margin-top:8px;background:rgba(5,10,18,.75);border-radius:99px;overflow:hidden}.category-track span{display:block;height:100%;border-radius:inherit;min-width:3px}
+.category-amount{white-space:nowrap;font-size:14px}
+.goal-card{position:relative;overflow:hidden;padding:11px;background:linear-gradient(155deg,rgba(28,41,62,.94),rgba(12,20,33,.96));border-radius:18px;border:1px solid rgba(164,145,255,.26);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.goal-art{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:108px;padding:14px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 15% 20%,rgba(185,147,255,.30),transparent 42%),linear-gradient(135deg,rgba(74,67,124,.5),rgba(24,39,59,.84));border:1px solid rgba(255,255,255,.09)}
+.goal-card.home .goal-art{background:radial-gradient(circle at 15% 20%,rgba(98,214,166,.25),transparent 42%),linear-gradient(135deg,rgba(29,91,75,.48),rgba(24,39,59,.84))}
+.goal-card.travel .goal-art{background:radial-gradient(circle at 15% 20%,rgba(100,168,255,.28),transparent 42%),linear-gradient(135deg,rgba(40,80,125,.48),rgba(24,39,59,.84))}
+.goal-card.study .goal-art{background:radial-gradient(circle at 15% 20%,rgba(242,196,94,.24),transparent 42%),linear-gradient(135deg,rgba(112,83,37,.42),rgba(24,39,59,.84))}
+.goal-card.health .goal-art{background:radial-gradient(circle at 15% 20%,rgba(255,117,139,.24),transparent 42%),linear-gradient(135deg,rgba(116,49,72,.42),rgba(24,39,59,.84))}
+.goal-art-symbol{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px rgba(255,255,255,.1);font-size:38px}
+.goal-art-copy{min-width:0}.goal-type{display:inline-flex;margin-bottom:5px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.11);color:#e0d7ff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.goal-card.home .goal-type{color:#a9f0d2}.goal-card.travel .goal-type{color:#b6d7ff}.goal-card.study .goal-type{color:#ffe19a}.goal-card.health .goal-type{color:#ffc1cb}
+.goal-card .box-name{font-size:17px;overflow-wrap:anywhere}.goal-card .box-target{margin-top:4px;color:#c0cbe0}
+.goal-percent{font-size:22px;font-weight:900;color:#e9dcff}
+.goal-card.home .goal-percent{color:#a9f0d2}.goal-card.travel .goal-percent{color:#b6d7ff}.goal-card.study .goal-percent{color:#ffe19a}.goal-card.health .goal-percent{color:#ffc1cb}
+.goal-card .progress{height:9px;margin:12px 2px 9px;background:rgba(4,9,16,.65)}
+.goal-card .progress>span{background:linear-gradient(90deg,#b993ff,#64a8ff)}.goal-card.home .progress>span{background:linear-gradient(90deg,#62d6a6,#b4e57a)}.goal-card.travel .progress>span{background:linear-gradient(90deg,#64a8ff,#83e1ee)}.goal-card.study .progress>span{background:linear-gradient(90deg,#f2c45e,#ffdf8a)}.goal-card.health .progress>span{background:linear-gradient(90deg,#ff758b,#ffb28b)}
+.optional-area{padding:0;overflow:hidden}.optional-area>summary{padding:14px 16px;cursor:pointer;font-weight:800;list-style:none}.optional-area>summary::-webkit-details-marker{display:none}.optional-area>summary::after{content:'＋';float:right;color:var(--muted)}.optional-area[open]>summary::after{content:'−'}.optional-content{padding:0 14px 14px}.optional-content .section-title{border-top:1px solid var(--line);padding-top:12px}
+.quick-btn.expense{background:linear-gradient(135deg,rgba(109,44,61,.72),rgba(56,28,41,.78));border-color:rgba(255,117,139,.42)}
+@media(max-width:560px){.spending-heading{align-items:stretch;flex-direction:column}.period-field{min-width:0}.category-row{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:8px}.category-icon{width:36px;height:36px}.category-name-line{align-items:flex-start;flex-direction:column;gap:2px}.goal-art{grid-template-columns:58px minmax(0,1fr) auto;gap:9px;padding:11px;min-height:94px}.goal-art-symbol{width:56px;height:56px;border-radius:16px;font-size:31px}.goal-card .box-name{font-size:15px}.goal-percent{font-size:18px}.optional-content .section-title{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -95,26 +126,31 @@ textarea{min-height:70px;resize:vertical}
 <header>
 <div>
 <h1>💰 Centavo a Centavo</h1>
-<p>Entenda de onde o dinheiro veio, onde ele está, para onde foi e quanto está protegido para seus planos.</p>
+<p>Registre os gastos do dia a dia, descubra para onde seu dinheiro vai e acompanhe seus planos pessoais e da casa.</p>
 </div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><button class="btn update-btn" id="updateAppBtn" type="button">↻ Atualizar</button><div class="badge">Central Financeira • V15 PWA</div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn install-btn" id="installAppBtn">⬇ Instalar app</button><button class="btn update-btn" id="updateAppBtn" type="button">↻ Atualizar</button><div class="badge">Finanças do dia a dia • PWA</div></div>
 </header>
 
 <section class="summary">
-<div class="metric"><small>Saldo atual</small><strong class="blue" id="metricBalance">R$ 0,00</strong><div class="subnote">Disponível para gastar</div></div>
-<div class="metric"><small>Receitas do mês</small><strong class="green" id="metricIncome">R$ 0,00</strong><div class="subnote">Total recebido neste mês</div></div>
-<div class="metric"><small>Despesas do mês</small><strong class="red" id="metricExpense">R$ 0,00</strong><div class="subnote">Total efetivamente pago neste mês</div></div>
-<div class="metric"><small>Dinheiro protegido</small><strong class="yellow" id="metricProtectedValue">R$ 0,00</strong><div class="subnote" id="metricProtected">Guardado nas caixinhas</div></div>
+<div class="metric"><small>Saldo estimado</small><strong class="blue" id="metricBalance">R$ 0,00</strong><div class="subnote">Renda menos gastos e valores guardados</div></div>
+<div class="metric"><small>Renda deste mês</small><strong class="green" id="metricIncome">R$ 0,00</strong><div class="subnote">Entradas registradas neste mês</div></div>
+<div class="metric"><small>Gastos deste mês</small><strong class="red" id="metricExpense">R$ 0,00</strong><div class="subnote">Tudo o que você anotou como gasto</div></div>
+<div class="metric"><small>Guardado nos objetivos</small><strong class="yellow" id="metricProtectedValue">R$ 0,00</strong><div class="subnote" id="metricProtected">Suas caixinhas pessoais e da casa</div></div>
+</section>
+
+<section class="card spending-card">
+<div class="section-title spending-heading"><div><h2>📊 Para onde foi meu dinheiro?</h2><small>Veja em quais categorias você mais gastou no período escolhido.</small></div><div class="field period-field"><label for="spendingMonth">Período</label><select id="spendingMonth"></select></div></div>
+<div class="spending-overview"><div><small>Total de gastos</small><strong id="spendingTotal">R$ 0,00</strong></div><span id="spendingPeriodLabel">Este mês</span></div>
+<div id="spendingCategories" class="category-list"></div>
+<div id="spendingEmpty" class="empty">Ainda não há gastos neste período. Anote uma despesa para começar a acompanhar.</div>
 </section>
 
 <section class="card">
-<div class="section-title"><h2>Ações rápidas</h2><small>Abra apenas o que precisar</small></div>
+<div class="section-title"><h2>Ações rápidas</h2><small>Registre sem complicação</small></div>
 <div class="quick-actions">
-<button class="quick-btn income" onclick="openTransaction('income')">+ Receita</button>
-<button class="quick-btn expense" onclick="openTransaction('expense')">− Despesa</button>
-<button class="quick-btn transfer" onclick="openTransaction('transfer')">⇄ Transferência</button>
-<button class="quick-btn goal" onclick="openBox()">📦 Nova caixinha</button>
-<button class="quick-btn account" onclick="openAccount()">💳 Nova conta</button>
+<button class="quick-btn expense" onclick="openTransaction('expense')">＋ Anotar gasto</button>
+<button class="quick-btn income" onclick="openTransaction('income')">＋ Registrar renda</button>
+<button class="quick-btn goal" onclick="openBox()">🎯 Criar objetivo</button>
 </div>
 </section>
 
@@ -125,7 +161,7 @@ textarea{min-height:70px;resize:vertical}
 <div class="field"><label>Data</label><input id="txDate" type="date"></div>
 <div class="field full"><label>Título / motivo do lançamento</label><input id="txDescription" placeholder="Ex.: Pagamento por faxina, Mercado, Conta de luz"></div>
 
-<div class="field" id="sourceAccountField"><label>Conta cadastrada de origem (opcional)</label><select id="txSourceAccount"></select></div>
+<div class="field" id="sourceAccountField"><label>Carteira usada (opcional)</label><select id="txSourceAccount"></select></div>
 <div class="field" id="destinationAccountField"><label>Conta cadastrada de destino (opcional)</label><select id="txDestinationAccount"></select></div>
 
 <div class="field hidden" id="sourceBankField">
@@ -189,7 +225,7 @@ textarea{min-height:70px;resize:vertical}
 <div class="field" id="destinationTextField"><label>Para quem / onde foi?</label><input id="txDestination" placeholder="Ex.: mercado, farmácia, loja"></div>
 
 <div class="field"><label>Categoria</label><select id="txCategory">
-<option>Alimentação</option><option>Moradia</option><option>Transporte</option><option>Saúde</option><option>Educação</option><option>Contas</option><option>Lazer</option><option>Assinaturas</option><option>Compras</option><option>Trabalho</option><option>Renda</option><option>Transferência</option><option>Outro</option>
+<option>Alimentação</option><option>Água</option><option>Energia elétrica</option><option>Gás</option><option>Moradia</option><option>Internet e telefone</option><option>Transporte</option><option>Saúde</option><option>Educação</option><option>Lazer</option><option>Assinaturas</option><option>Compras</option><option>Pets</option><option>Cuidados pessoais</option><option>Trabalho</option><option>Renda</option><option>Transferência</option><option>Outro</option>
 </select></div>
 <div class="field"><label>Forma de pagamento</label><select id="txPayment">
 <option>PIX</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>Boleto</option><option>Transferência</option><option>Outro</option>
@@ -223,7 +259,7 @@ textarea{min-height:70px;resize:vertical}
 <div class="field full"><label>Observação / descrição detalhada</label><textarea id="txNotes" placeholder="Detalhes importantes deste lançamento"></textarea></div>
 </div>
 <div class="form-actions">
-<button class="btn primary" id="saveTransactionBtn">Salvar no extrato</button>
+<button class="btn primary" id="saveTransactionBtn">Salvar lançamento</button>
 <button class="btn" id="cancelTransactionEdit" style="display:none">Cancelar edição</button>
 </div>
 </section>
@@ -242,42 +278,37 @@ textarea{min-height:70px;resize:vertical}
 <section id="boxForm" class="card form-card">
 <div class="section-title"><h2 id="boxTitle">Nova caixinha</h2><button class="btn" onclick="closeForms()">Fechar</button></div>
 <div class="form-grid">
-<div class="field"><label>Ícone</label><select id="boxIcon">
-<option>📦</option><option>💻</option><option>🛡️</option><option>🏠</option><option>🎓</option><option>🛒</option><option>🚗</option><option>✈️</option><option>💊</option><option>🎯</option><option>💰</option>
-</select></div>
-<div class="field"><label>Nome da caixinha</label><input id="boxName" placeholder="Ex.: Pendrive, Notebook, Reserva"></div>
+<div class="field"><label>Tipo de objetivo</label><select id="boxType"><option>Pessoal</option><option>Casa</option><option>Viagem</option><option>Estudos</option><option>Saúde</option><option>Lazer</option><option>Outro</option></select></div>
+<div class="field"><label>Símbolo do quadro</label><select id="boxIcon"><option>👤</option><option>🏠</option><option>✈️</option><option>📚</option><option>💚</option><option>🎉</option><option>🛡️</option><option>💻</option><option>🛒</option><option>🚗</option><option>🎯</option><option>💰</option></select></div>
+<div class="field full"><label>Nome do objetivo</label><input id="boxName" placeholder="Ex.: Reforma da cozinha, reserva pessoal"></div>
 <div class="field"><label>Valor objetivo</label><input id="boxTarget" inputmode="decimal" placeholder="Ex.: 50,00"></div>
 <div class="field"><label>Valor já guardado</label><input id="boxSaved" inputmode="decimal" placeholder="Ex.: 10,00"></div>
-<div class="field full"><label>Referência de onde o dinheiro está guardado</label><input id="boxLocation" placeholder="Ex.: Nubank — Caixinha Pendrive / Santander Poupança / Dinheiro em casa"></div>
+<div class="field full"><label>Onde você pretende guardar? (opcional)</label><input id="boxLocation" placeholder="Ex.: reserva em casa, carteira, conta poupança"></div>
 <div class="field full"><label>Observação</label><textarea id="boxNotes" placeholder="Ex.: dinheiro reservado para compra futura"></textarea></div>
 </div>
-<div class="mode-note">Esta referência é apenas uma anotação sua. O aplicativo não acessa banco, não consulta saldo bancário e não movimenta dinheiro.</div>
+<div class="mode-note">A caixinha é um acompanhamento visual do seu plano. Ela não movimenta dinheiro automaticamente.</div>
 <div class="form-actions"><button class="btn primary" id="saveBoxBtn">Salvar caixinha</button><button class="btn" id="cancelBoxEdit" style="display:none">Cancelar edição</button></div>
 </section>
 
-<section class="card">
-<div class="section-title"><h2>💳 Contas e Carteiras</h2><small id="accountsTotal">R$ 0,00 rastreados</small></div>
-<div id="accountsGrid" class="accounts-grid"></div>
-<div id="accountsEmpty" class="empty">Nenhuma conta criada ainda.</div>
-</section>
+
 
 <section class="card">
-<div class="section-title"><h2>📦 Caixinhas de Economia</h2><small id="reservedLabel">R$ 0,00 protegidos</small></div>
+<div class="section-title"><div><h2>🎯 Meus objetivos em caixinhas</h2><small id="reservedLabel">R$ 0,00 guardados</small></div><button class="btn primary" onclick="openBox()">＋ Novo objetivo</button></div>
 <div id="boxesGrid" class="boxes-grid"></div>
 <div id="boxesEmpty" class="empty">Nenhuma caixinha criada ainda.</div>
-<div class="subnote" style="margin-top:10px">Guardar ou retirar valores nas caixinhas é registrado como movimentação interna. Essas movimentações não são receitas nem despesas.</div>
+<div class="subnote" style="margin-top:10px">Cada quadro mostra o símbolo, o progresso e quanto falta para realizar seu objetivo.</div>
 </section>
 
 <section class="card">
-<div class="section-title"><h2>🔄 Movimentações das Caixinhas</h2><small id="boxMovementCount">0 registros</small></div>
+<div class="section-title"><h2>🔄 Histórico das caixinhas</h2><small id="boxMovementCount">0 registros</small></div>
 <div id="boxMovementHistory" class="statement"></div>
 <div id="boxMovementEmpty" class="empty">Nenhuma movimentação de caixinha registrada.</div>
 </section>
 
 <section class="card">
-<div class="section-title"><h2>🧾 Extrato / Salvamentos</h2><small id="statementCount">0 registros</small></div>
+<div class="section-title"><h2>🧾 Gastos e lançamentos</h2><small id="statementCount">0 registros</small></div>
 <div class="statement-filters">
-<div class="field search-field"><label for="search">Pesquisar movimentações</label><input id="search" placeholder="Origem, destino ou título..."></div>
+<div class="field search-field"><label for="search">Pesquisar registros</label><input id="search" placeholder="Descrição, categoria ou local..."></div>
 <div class="field"><label for="filterType">Tipo de movimentação</label><select id="filterType"><option value="">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="transfer">Transferências</option></select></div>
 <div class="field"><label for="filterCategory">Categoria</label><select id="filterCategory"><option value="">Todas as categorias</option></select></div>
 <div class="field"><label for="filterDate">Data</label><input id="filterDate" type="date"></div>
@@ -293,9 +324,17 @@ textarea{min-height:70px;resize:vertical}
 </div>
 </section>
 
-<section class="info-box"><strong style="color:var(--text)">Como esta versão funciona:</strong><br>
-Receitas registram <b>de onde veio e por qual motivo</b>, sem exigir uma conta de destino. Despesas mostram o que foi pago. O patrimônio total é calculado pelas receitas menos as despesas registradas. <b>O dinheiro guardado nas caixinhas é separado do saldo disponível, sem ser somado novamente ao patrimônio.</b> Guardar ou retirar valores nas caixinhas gera um histórico próprio de movimentações internas. O aplicativo não acessa bancos nem movimenta dinheiro real.
-</section>
+<details class="card optional-area">
+<summary>💳 Contas e carteiras (opcional)</summary>
+<div class="optional-content">
+<div class="section-title"><div><h2>Carteiras e saldos</h2><small id="accountsTotal">R$ 0,00 rastreados</small></div><div class="account-actions" style="margin-top:0"><button class="btn" onclick="openAccount()">＋ Adicionar carteira</button><button class="btn" onclick="openTransaction('transfer')">⇄ Registrar transferência</button></div></div>
+<div id="accountsGrid" class="accounts-grid"></div>
+<div id="accountsEmpty" class="empty">Nenhuma carteira cadastrada. Você pode usar o app sem cadastrar contas.</div>
+</div>
+</details>
+
+<section class="info-box"><strong style="color:var(--text)">Seu dinheiro, do seu jeito:</strong><br>
+Anote renda e gastos com data, valor e categoria — como alimentação, água, energia e lazer — para entender seus hábitos. Crie quadros para objetivos pessoais, da casa ou outros planos e acompanhe o progresso. Os dados ficam salvos neste dispositivo; as caixinhas são visuais e não fazem movimentações financeiras.</section>
 </div>
 
 <script>
@@ -306,6 +345,8 @@ let accounts=JSON.parse(localStorage.getItem(KEY_ACCOUNTS)||'[]');
 let boxMovements=JSON.parse(localStorage.getItem(KEY_BOX_MOVEMENTS)||'[]');
 
 let txMode='expense',editingTx=null,editingBox=null,editingAccount=null;
+const goalIcons={'Pessoal':'👤','Casa':'🏠','Viagem':'✈️','Estudos':'📚','Saúde':'💚','Lazer':'🎉','Outro':'🎯'};
+const categoryMeta={'Alimentação':{icon:'🍲',color:'#f2c45e'},'Água':{icon:'💧',color:'#64a8ff'},'Energia elétrica':{icon:'💡',color:'#f2c45e'},'Gás':{icon:'🔥',color:'#ff9a68'},'Moradia':{icon:'🏠',color:'#62d6a6'},'Internet e telefone':{icon:'📶',color:'#b993ff'},'Transporte':{icon:'🚌',color:'#64a8ff'},'Saúde':{icon:'💚',color:'#62d6a6'},'Educação':{icon:'📚',color:'#b993ff'},'Lazer':{icon:'🎉',color:'#ff758b'},'Assinaturas':{icon:'📱',color:'#b993ff'},'Compras':{icon:'🛍️',color:'#ff9a68'},'Pets':{icon:'🐾',color:'#62d6a6'},'Cuidados pessoais':{icon:'🧴',color:'#ff9ab2'},'Trabalho':{icon:'🧰',color:'#64a8ff'},'Renda':{icon:'💵',color:'#62d6a6'},'Transferência':{icon:'⇄',color:'#64a8ff'},'Contas':{icon:'🧾',color:'#f2c45e'},'Outro':{icon:'•',color:'#9ba8bf'}};
 
 const $=id=>document.getElementById(id);
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0);
@@ -348,9 +389,9 @@ function updateTransferOwnershipFields(){
  if($('externalRecipientField')) $('externalRecipientField').classList.toggle('hidden',!isExternal);
  if($('destinationAccountField')) $('destinationAccountField').classList.toggle('hidden',!isTransfer || isExternal);
 
- const isIncome=txMode==='income';
- if($('sourceBankField')) $('sourceBankField').classList.toggle('hidden',(!isTransfer && !isIncome) || hasSourceAccount);
- if($('sourceAccountTypeField')) $('sourceAccountTypeField').classList.toggle('hidden',(!isTransfer && !isIncome) || hasSourceAccount);
+ // Dados bancários aparecem somente no registro avançado de transferência.
+ if($('sourceBankField')) $('sourceBankField').classList.toggle('hidden',!isTransfer || hasSourceAccount);
+ if($('sourceAccountTypeField')) $('sourceAccountTypeField').classList.toggle('hidden',!isTransfer || hasSourceAccount);
 
  const showManualDestination=isTransfer && (isExternal || !hasDestinationAccount);
  if($('destinationBankField')) $('destinationBankField').classList.toggle('hidden',!showManualDestination);
@@ -380,11 +421,11 @@ function configureTxMode(){
  updateTransferOwnershipFields();
 
  if(inc){
-   $('txModeNote').textContent='Receita: informe de onde o dinheiro veio. O banco de origem é opcional e pode ajudar a organizar recebimentos de outras pessoas.';
+   $('txModeNote').textContent='Renda: registre o valor, a data e de onde ela veio. Não precisa informar banco ou conta.';
  }else if(exp){
-   $('txModeNote').textContent='Despesa: você pode indicar de qual conta ou carteira o dinheiro saiu.';
+   $('txModeNote').textContent='Gasto: escolha a categoria para acompanhar melhor para onde seu dinheiro está indo. Informar uma carteira é opcional.';
  }else{
-   $('txModeNote').textContent='Transferência: os bancos são opcionais. Informá-los ajuda a registrar de onde saiu e para onde foi o dinheiro.';
+   $('txModeNote').textContent='Transferência entre carteiras é opcional; use esta opção apenas quando quiser registrar uma movimentação interna.';
  }
 }
 
@@ -392,7 +433,7 @@ function openTransaction(mode){
  closeForms();txMode=mode;editingTx=null;populateAccountSelects();configureTxMode();
  $('transactionForm').classList.add('show');
  $('transactionTitle').textContent=mode==='income'?'Nova Receita':mode==='expense'?'Nova Despesa':'Nova Transferência';
- $('saveTransactionBtn').textContent='Salvar no extrato';$('cancelTransactionEdit').style.display='none';
+ $('saveTransactionBtn').textContent='Salvar lançamento';$('cancelTransactionEdit').style.display='none';
  ['txAmount','txDescription','txSource','txDestination','txNotes'].forEach(id=>$(id).value='');
  $('txSourceAccount').value='';$('txDestinationAccount').value='';
  $('txSourceBank').value='';$('txDestinationBank').value='';
@@ -412,10 +453,11 @@ window.openTransaction=openTransaction;
 function openBox(){
  closeForms();editingBox=null;$('boxForm').classList.add('show');
  $('boxTitle').textContent='Nova caixinha';$('saveBoxBtn').textContent='Salvar caixinha';$('cancelBoxEdit').style.display='none';
- $('boxIcon').value='📦';['boxName','boxTarget','boxSaved','boxLocation','boxNotes'].forEach(id=>$(id).value='');
+ $('boxType').value='Pessoal';$('boxIcon').value='👤';['boxName','boxTarget','boxSaved','boxLocation','boxNotes'].forEach(id=>$(id).value='');
  $('boxForm').scrollIntoView({behavior:'smooth'});
 }
 window.openBox=openBox;
+$('boxType').addEventListener('change',()=>{$('boxIcon').value=goalIcons[$('boxType').value]||'🎯'});
 
 function openAccount(){
  closeForms();editingAccount=null;$('accountForm').classList.add('show');
@@ -558,7 +600,8 @@ $('saveBoxBtn').onclick=()=>{
  }
  const b={
    id:editingBox||uid(),
-   icon:$('boxIcon').value||'📦',
+   icon:$('boxIcon').value||goalIcons[$('boxType').value]||'🎯',
+   goalType:$('boxType').value||'Pessoal',
    name,target,saved,
    locationRef:$('boxLocation').value.trim(),
    notes:$('boxNotes').value.trim(),
@@ -575,7 +618,7 @@ function editBox(id){
  const b=boxes.find(x=>x.id===id);if(!b)return;editingBox=id;closeForms();
  $('boxForm').classList.add('show');$('boxTitle').textContent='Editar caixinha';
  $('saveBoxBtn').textContent='Salvar alteração';$('cancelBoxEdit').style.display='';
- $('boxIcon').value=b.icon||'📦';$('boxName').value=b.name||'';
+ $('boxType').value=b.goalType||'Pessoal';$('boxIcon').value=b.icon||goalIcons[$('boxType').value]||'👤';$('boxName').value=b.name||'';
  $('boxTarget').value=Number(b.target||0).toFixed(2).replace('.',',');
  $('boxSaved').value=Number(b.saved||0).toFixed(2).replace('.',',');
  $('boxLocation').value=b.locationRef||'';
@@ -627,10 +670,28 @@ function filteredTransactions(){
  });
 }
 
-function render(){
- populateAccountSelects();rebuildCategories();
+function currentMonth(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function monthLabel(ym){if(ym==='all')return 'Todo o período';const [y,m]=ym.split('-').map(Number);return new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(y,m-1,1))}
+function rebuildSpendingMonths(){
+ const select=$('spendingMonth');const selected=select.value||currentMonth();
+ const months=[...new Set([currentMonth(),...transactions.filter(x=>x.type==='expense'&&/^\d{4}-\d{2}/.test(x.date||'')).map(x=>x.date.slice(0,7))])].sort().reverse();
+ select.innerHTML='<option value="'+currentMonth()+'">Este mês</option>'+months.filter(m=>m!==currentMonth()).map(m=>`<option value="${m}">${esc(monthLabel(m))}</option>`).join('')+'<option value="all">Todo o período</option>';
+ select.value=months.includes(selected)||selected==='all'?selected:currentMonth();
+}
+function renderSpendingBreakdown(){
+ const selected=$('spendingMonth').value||currentMonth();
+ const entries=transactions.filter(x=>x.type==='expense'&&(selected==='all'||(x.date||'').startsWith(selected)));
+ const grouped={};entries.forEach(x=>{const cat=x.category||'Outro';grouped[cat]=(grouped[cat]||0)+Number(x.amount||0)});
+ const total=entries.reduce((sum,x)=>sum+Number(x.amount||0),0);const rows=Object.entries(grouped).sort((a,b)=>b[1]-a[1]);const largest=rows[0]?.[1]||1;
+ $('spendingTotal').textContent=money(total);$('spendingPeriodLabel').textContent=selected===currentMonth()?'Este mês':monthLabel(selected);
+ $('spendingEmpty').style.display=rows.length?'none':'block';
+ $('spendingCategories').innerHTML=rows.map(([category,value])=>{const meta=categoryMeta[category]||categoryMeta.Outro;const count=entries.filter(x=>(x.category||'Outro')===category).length;const width=Math.max(3,(value/largest)*100);return `<div class="category-row"><span class="category-icon">${meta.icon}</span><div class="category-main"><div class="category-name-line"><b>${esc(category)}</b><small>${count} ${count===1?'gasto':'gastos'}</small></div><div class="category-track"><span style="width:${width}%;background:${meta.color}"></span></div></div><strong class="category-amount">${money(value)}</strong></div>`}).join('');
+}
 
- const ym=new Date().toISOString().slice(0,7);
+function render(){
+ populateAccountSelects();rebuildCategories();rebuildSpendingMonths();renderSpendingBreakdown();
+
+ const ym=currentMonth();
  const incomeMonth=transactions.filter(x=>x.type==='income'&&(x.date||'').startsWith(ym)).reduce((s,x)=>s+Number(x.amount||0),0);
  const expenseMonth=transactions.filter(x=>x.type==='expense'&&(x.date||'').startsWith(ym)).reduce((s,x)=>s+Number(x.amount||0),0);
  const totalIncome=transactions.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
@@ -641,13 +702,12 @@ function render(){
  // O dinheiro guardado já faz parte do saldo total. Ele é separado
  // do disponível, mas nunca somado novamente ao patrimônio.
  const available=balance-reserved;
- const totalFinancial=balance;
 
  $('metricBalance').textContent=money(available);
  $('metricIncome').textContent=money(incomeMonth);
  $('metricExpense').textContent=money(expenseMonth);
  $('metricProtectedValue').textContent=money(reserved);
- $('metricProtected').textContent=`Patrimônio total: ${money(totalFinancial)}`;
+ $('metricProtected').textContent='Separado do saldo livre';
 
  const tracked=accounts.reduce((s,a)=>s+calcAccountBalance(a.id),0);
  $('accountsTotal').textContent=`${money(tracked)} rastreados`;
@@ -664,10 +724,12 @@ function render(){
  $('boxesEmpty').style.display=boxes.length?'none':'block';
  $('boxesGrid').innerHTML=boxes.map(b=>{
    const pct=Math.max(0,Math.min(100,(Number(b.saved||0)/Number(b.target||1))*100));
-   return `<article class="box-card">
-   <div class="box-head">
-     <div class="box-title"><div class="box-icon">${esc(b.icon||'📦')}</div><div><div class="box-name">${esc(b.name)}</div><div class="box-target">Objetivo: ${money(b.target)}</div></div></div>
-     <strong class="yellow">${pct.toFixed(0)}%</strong>
+   const type=b.goalType||'Pessoal';const typeClass={'Casa':'home','Viagem':'travel','Estudos':'study','Saúde':'health'}[type]||'personal';
+   return `<article class="box-card goal-card ${typeClass}">
+   <div class="goal-art">
+     <div class="goal-art-symbol">${esc(b.icon||goalIcons[type]||'👤')}</div>
+     <div class="goal-art-copy"><span class="goal-type">${esc(type)}</span><div class="box-name">${esc(b.name)}</div><div class="box-target">Objetivo: ${money(b.target)}</div></div>
+     <strong class="goal-percent">${pct.toFixed(0)}%</strong>
    </div>
    <div class="progress"><span style="width:${pct}%"></span></div>
    <div class="box-info"><span>Guardado: ${money(b.saved)}</span><span>Falta: ${money(Math.max(0,Number(b.target)-Number(b.saved)))}</span></div>
@@ -749,18 +811,19 @@ function render(){
 }
 
 ['search','filterType','filterCategory','filterDate'].forEach(id=>$(id).addEventListener('input',render));
+$('spendingMonth').addEventListener('change',render);
 
 function download(name,text,type='text/plain'){
  const blob=new Blob([text],{type}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-$('exportJson').onclick=()=>download('centavo-a-centavo-v14-backup.json',JSON.stringify({version:10,transactions,boxes,accounts,boxMovements},null,2),'application/json');
+$('exportJson').onclick=()=>download('centavo-a-centavo-backup.json',JSON.stringify({version:11,transactions,boxes,accounts,boxMovements},null,2),'application/json');
 $('exportCsv').onclick=()=>{
  const cols=['date','type','description','source','destination','sourceAccountId','destinationAccountId','sourceBank','destinationBank','sourceAccountType','destinationAccountType','destinationOwnership','externalRecipient','scheduleEnabled','scheduleDate','scheduleRepeat','category','payment','amount','notes'];
  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
  const csv=[cols.join(';'),...transactions.map(x=>cols.map(c=>q(x[c])).join(';'))].join('\n');
- download('centavo-a-centavo-v14-extrato.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+ download('centavo-a-centavo-lancamentos.csv','\ufeff'+csv,'text/csv;charset=utf-8');
 };
 $('importBtn').onclick=()=>$('fileInput').click();
 $('fileInput').onchange=async e=>{
